@@ -1,0 +1,17 @@
+fastapi==0.123.4        # API framework
+uvicorn==0.38.0         # Server to run FastAPI
+transformers==4.57.3    # HuggingFace NLP models (translation, text processing)
+torch==2.9.1            # PyTorch, required by Transformers and audio models
+torchaudio==2.9.1       # Audio processing
+pyttsx3==2.99           # Text-to-speech (offline)
+pywin32==311            # dependency for pyttsx3 on Windows
+comtypes==1.4.13        # dependency for pyttsx3 on Windows
+jinja2==3.1.6           # Render HTML templates in FastAPI
+pydub
+moviepy==2.0.0
+deep-translator
+googletrans==4.0.0-rc1
+gTTs
+pyannote.audio
+ffmpeg-python
+whisper

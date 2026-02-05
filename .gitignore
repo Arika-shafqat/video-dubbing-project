@@ -1,0 +1,19 @@
+# Virtual environment
+vedio_proj/
+venv/
+Lib/
+Scripts/
+Include/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Media / models
+*.mp4
+*.wav
+*.pt
+*.onnx
+
+# OS
+.DS_Store

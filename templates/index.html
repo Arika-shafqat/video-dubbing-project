@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Dubbing App</title>
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+    <div class="container">
+        <h1>AI Video Dubbing Tool</h1>
+
+        <form id="dubForm">
+            <div id="result" class="hidden">
+                <video id="outputVideo" controls></video>
+                <br><br>
+                <div id="loading" class="hidden">
+                            Processing... Please wait...
+                </div>
+
+                <a id="downloadBtn" class="download-btn" download>Download Dubbed Video</a>
+             </div>
+            <input type="file" id="video_file" name="video_file" accept="video/*" required />
+
+            <label>Select Language:</label>
+            <select name="language" id="language" required>
+                <option value="english">English</option>
+                <option value="urdu">Urdu</option>
+                <option value="hindi">Hindi</option>
+                <option value="arabic">Arabic</option>
+                <option value="turkish">Turkish</option>
+                <option value="chinese">Chinese</option>
+                <option value="japanese">Japanese</option>
+            </select>
+
+            <button type="submit">Dub Video</button>
+        </form>
+
+        
+        
+    </div>
+
+    <script>
+        document.getElementById("dubForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const videoFile = document.getElementById("video_file").files[0];
+            const language = document.getElementById("language").value;
+
+            if (!videoFile) {
+                alert("Please upload a video file.");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("video_file", videoFile);
+            formData.append("language", language);
+
+            document.getElementById("loading").classList.remove("hidden");
+
+            const response = await fetch("/dub-video/", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+            document.getElementById("loading").classList.add("hidden");
+
+            if (data.video_url) {
+                const videoURL = data.video_url;
+
+                document.getElementById("result").classList.remove("hidden");
+
+                // Show video
+                document.getElementById("outputVideo").src = videoURL;
+
+                // Download button
+                document.getElementById("downloadBtn").href = videoURL;
+            }
+        });
+    </script>
+
+</body>
+</html>
